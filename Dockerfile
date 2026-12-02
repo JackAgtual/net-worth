@@ -3,8 +3,9 @@ FROM dhi.io/node:26.13.1-alpine3.24-dev AS migrator
 
 WORKDIR /app
 
-COPY package.json prisma7.config.ts ./
-COPY node_modules ./node_modules
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY prisma7.config.ts ./
 COPY prisma ./prisma
 
 CMD ["npx", "prisma", "migrate", "deploy"]
