@@ -1,5 +1,5 @@
-FROM dhi.io/node:26.13.1-alpine3.24-dev AS migrator
-# Need dev image to run npx
+FROM dhi.io/node:26.14.0-debian13-dev AS migrator
+# Need dev image to run npx and need debian for prisma commands
 
 WORKDIR /app
 
